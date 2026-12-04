@@ -1,8 +1,6 @@
-# 📝 ShawarmaUI — Leitor Markdown
-
 > *Ultra-fast, lightweight Markdown reader for Windows — built in modern C++17 with viewport virtualization, instant search (`Ctrl+F`), and ShawarmaUI.*
 
-**ShawarmaUI — Leitor Markdown** is a standalone, single-executable Markdown and plain-text reader engineered for instant startup, smooth rendering of massive files, and a responsive adaptive interface — with zero external runtime dependencies.
+**Worick B — Markdown Reader** is a standalone, single-executable Markdown and plain-text reader engineered for instant startup, smooth rendering of massive files, and a responsive adaptive interface — with zero external runtime dependencies.
 
 ---
 
@@ -10,20 +8,20 @@
 
 * **Viewport Virtualization:** Only visible rows inside the scroll window are rendered per frame, allowing multi-thousand-line `.md` files to scroll effortlessly with minimal CPU/RAM usage.
 * **Instant Document Search (`Ctrl+F`):** Real-time case-insensitive search bar with match counter (`1/12`), visual row indicators, and smooth auto-scroll navigation (`Enter` / `Shift+Enter`).
-* **Rich Markdown Formatting:**
-  * Headings (`#`, `##`, `###`) with automatic divider underlines
-  * Inline **bold** (`**text**`), `inline code` (`` `code` ``), and clickable external links (`[title](url)`)
-  * Multi-column **Markdown Tables** (`| col | col |`) with header detection
-  * Blockquotes (`> quote`), fenced code blocks (` ``` `), horizontal rules (`---`), bullet lists (`-`, `*`), and numbered lists (`1.`, `2.`)
+* **Rich Markdown Formatting:** 
+* Headings (`#`, `##`, `###`) with automatic dividing underscores 
+* Inline **bold** (`**text**`), `inline code` (`` `code` ``), and clickable external links (`[title](url)`) 
+* Multi-column **Markdown Tables** (`| col | col |`) with header detection 
+* Blockquotes (`> quote`), fenced code blocks (` ``` `), horizontal rules (`---`), bullet lists (`-`, `*`), and numbered lists (`1.`, `2.`)
 * **Adaptive Responsive Toolbar:** Automatically switches between a single-line desktop toolbar and a symmetric multi-row layout (`ButtonRow`) when resized to narrow windows.
-* **Hybrid Hardware/Software Rendering (`ShawarmaUI`):** Dynamically loads **Direct2D + DirectWrite** at runtime with automatic **Win32 GDI** fallback (compatible with WinPE / Safe Mode) and 5 built-in themes (`Teal Gold`, `Neon Red`, `Cyber Purple`, `Rose Gold`, `Light Clean`) persisted in the Windows Registry.
+* **Hybrid Hardware/Software Rendering (`ShawarmaUI`):** Dynamically loads **Direct2D + DirectWrite** at runtime with automatic **Win32 GDI** fallback (compatible with WinPE / Safe Mode) and 5 built-in themes (`Teal Gold`, `Neon Red`, `Cyber ​​Purple`, `Rose Gold`, `Light Clean`) persisted in the Windows Registry.
 * **Drag & Drop + Explorer Integration:** Drag any `.md`, `.markdown`, or `.txt` file onto the window, or associate `.md` files directly via Windows *"Open with..."*.
 
 ---
 
 ## ⌨️ Controls & Shortcuts
 
-| Shortcut / Action | Description |
+| Shortcut/Action | Description |
 | :--- | :--- |
 | **`Ctrl + F`** | Open or close the search bar |
 | **`Enter`** | Jump to next search match |
@@ -47,4 +45,4 @@ g++ -Os -pipe -msse4.2 -fno-math-errno -fno-trapping-math -fno-rtti -ffunction-s
 ## 🛠️ Tech Stack
 
 * **Language:** Modern C++17 (`std::filesystem`, `std::array`, `std::vector` — zero C-style arrays)
-* **Graphics & UI:** [ShawarmaUI](https://github.com) (Single-header C++17 GUI library with dynamic Direct2D/DirectWrite + Win32 GDI fallback)
+* **Graphics & UI:** [ShawarmaUI](https://github.com/worick-b/ShawarmaUI) (Single-header C++17 GUI library with dynamic Direct2D/DirectWrite + Win32 GDI fallback)
