@@ -1,6 +1,6 @@
 > *Ultra-fast, lightweight Markdown reader for Windows — built in modern C++17 with viewport virtualization, instant search (`Ctrl+F`), and ShawarmaUI.*
 
-**Worick B — Markdown Reader** is a standalone, single-executable Markdown and plain-text reader engineered for instant startup, smooth rendering of massive files, and a responsive adaptive interface — with zero external runtime dependencies.
+**Worick B. — Markdown Reader** is a standalone, single-executable Markdown and plain-text reader engineered for instant startup, smooth rendering of massive files, and a responsive adaptive interface — with zero external runtime dependencies.
 
 ---
 
