@@ -29,7 +29,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int) {
     HICON customIcon = LoadIconW(hInstance, MAKEINTRESOURCEW(1));
 
     ShawarmaUI::Context ui;
-    ui.ApplyTheme(ShawarmaUI::Theme::TealGold);
+    ui.ApplyTheme(ShawarmaUI::Theme::CrimsonGold);
     ui.EnableThemePersistence(L"MarkdownViewer");
 
     if (!ui.Create("ShawarmaUI - Leitor Markdown", 900, 660, customIcon)) return 1;
