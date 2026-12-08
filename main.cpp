@@ -1,4 +1,4 @@
-#include "ShawarmaUI.h"
+#include "KiraThorneUI.h"
 #include "MarkdownEngine.h"
 
 #include <commdlg.h>
@@ -20,7 +20,7 @@
     ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR;
 
     if (GetOpenFileNameW(&ofn)) {
-        return ShawarmaUI::Context::WideToUtf8(fileBuf.data());
+        return KTUI::Context::WideToUtf8(fileBuf.data());
     }
     return "";
 }
@@ -28,14 +28,14 @@
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int) {
     HICON customIcon = LoadIconW(hInstance, MAKEINTRESOURCEW(1));
 
-    ShawarmaUI::Context ui;
-    ui.ApplyTheme(ShawarmaUI::Theme::CrimsonGold);
+    KTUI::Context ui;
+    ui.ApplyTheme(KTUI::Theme::SilverFang);
     ui.EnableThemePersistence(L"MarkdownViewer");
 
-    if (!ui.Create("ShawarmaUI - Leitor Markdown", 900, 660, customIcon)) return 1;
+    if (!ui.Create("KTUI - Leitor Markdown", 900, 660, customIcon)) return 1;
 
     constexpr std::string_view kSampleMd =
-        "# Leitor Markdown Turbo (ShawarmaUI)\n"
+        "# Leitor Markdown Turbo (KiraThorneUI)\n"
         "Agora com **virtualizacao de viewport**, **busca instantanea (`Ctrl+F`)**, **tabelas**, **links clicaveis** e **troca de temas**!\n\n"
         "## Recursos Disponiveis\n"
         "1. **Busca rapida:** pressione `Ctrl+F` (ou clique em **Buscar**) e navegue com `Enter` ou `Shift+Enter`\n"
@@ -53,7 +53,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int) {
         "g++ -Os -pipe -msse4.2 -fno-math-errno -fno-trapping-math -fno-rtti -ffunction-sections -fdata-sections -Wall -Wextra -Wno-unused-function -Wno-attributes -Wno-cast-function-type -Wno-ignored-qualifiers -s -std=c++17 main.cpp -o LeitorMarkdown.exe -mwindows -lgdi32 -lmsimg32 -ldwmapi -lcomdlg32 -ladvapi32 -lshell32 -static\n"
         "```\n"
         "---\n"
-        "Arraste qualquer `.md` ou `.txt` para ca ou clique em **Abrir Arquivo...**!";
+        "Arraste qualquer `.md` ou `.txt` para ca ou clique em **Abrir Arquivo**!";
 
     MarkdownDocument doc;
     doc.LoadFromString("Documento de Exemplo", kSampleMd);
@@ -62,7 +62,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int) {
     LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
     if (argv) {
         if (argc > 1) {
-            std::string cmdPath = ShawarmaUI::Context::WideToUtf8(*(argv + 1));
+            std::string cmdPath = KTUI::Context::WideToUtf8(*(argv + 1));
             if (!cmdPath.empty()) doc.LoadFromFile(cmdPath);
         }
         LocalFree(argv);
@@ -81,7 +81,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int) {
 
     ui.onFileDrop = loadPath;
 
-    ui.Run([&](ShawarmaUI::Context& ctx) {
+    ui.Run([&](KTUI::Context& ctx) {
         if (ctx.IsKeyDown(VK_CONTROL) && ctx.IsKeyPressed('F')) {
             showSearch = !showSearch;
             if (!showSearch) {
@@ -99,7 +99,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int) {
         int logicalW = ctx.GetLogicalWidth();
 
         if (logicalW >= 640) {
-            if (ctx.Button("Abrir Arquivo...", 125, 30)) {
+            if (ctx.Button("Abrir Arquivo", 125, 30)) {
                 std::string chosen = OpenFileDialogUTF8(ctx.hwnd);
                 if (!chosen.empty()) loadPath(chosen);
             }
@@ -124,7 +124,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int) {
             std::string themeLabel = "Tema: ";
             themeLabel.append(ctx.GetCurrentThemeName());
             int act = ctx.ButtonRow({
-                "Abrir...",
+                "Abrir",
                 showSearch ? "Fechar Busca" : "Buscar",
                 themeLabel
             }, 30);
@@ -153,7 +153,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int) {
                 int controlsW = 198;
                 int inputW = std::max(100, availLogical - controlsW);
 
-                if (ctx.InputText("md_search_box", searchQuery, "Digite para buscar no texto...", inputW)) {
+                if (ctx.InputText("md_search_box", searchQuery, "Digite para buscar no texto", inputW)) {
                     doc.UpdateSearch(searchQuery, true);
                 }
 
