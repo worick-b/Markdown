@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ShawarmaUI.h"
+#include "KiraThorneUI.h"
 #include <shellapi.h>
 
 #include <algorithm>
@@ -63,7 +63,7 @@ public:
     }
 
     bool LoadFromFile(std::string_view pathUtf8) {
-        std::wstring pathW = ShawarmaUI::Context::Utf8ToWide(pathUtf8);
+        std::wstring pathW = KTUI::Context::Utf8ToWide(pathUtf8);
         std::ifstream file(pathW.c_str(), std::ios::binary | std::ios::ate);
         if (!file.is_open()) return false;
 
@@ -82,7 +82,7 @@ public:
         return true;
     }
 
-    void EnsureLayout(ShawarmaUI::Context& ctx, int availWidthPx) {
+    void EnsureLayout(KTUI::Context& ctx, int availWidthPx) {
         if (availWidthPx <= 50) availWidthPx = 50;
         if (cachedWidth == availWidthPx && std::abs(cachedDpi - ctx.dpiScale) < 0.01f) {
             return;
@@ -208,7 +208,7 @@ public:
         pendingScrollTargetY = static_cast<float>(visualRows.at(rowIdx).offsetY);
     }
 
-    void RenderVirtualized(ShawarmaUI::Context& ctx, int viewportH) {
+    void RenderVirtualized(KTUI::Context& ctx, int viewportH) {
         if (visualRows.empty()) return;
 
         int startY = ctx.GetCursorY();
@@ -349,7 +349,7 @@ private:
         return spans;
     }
 
-    [[nodiscard]] static std::vector<std::vector<MdSpan>> WrapSpans(ShawarmaUI::Context& ctx, std::string_view rawText, int maxWidthPx) {
+    [[nodiscard]] static std::vector<std::vector<MdSpan>> WrapSpans(KTUI::Context& ctx, std::string_view rawText, int maxWidthPx) {
         std::vector<std::vector<MdSpan>> resultLines;
         if (rawText.empty()) {
             resultLines.emplace_back();
@@ -482,8 +482,8 @@ private:
         return outBlocks;
     }
 
-    static void RenderFormattedLine(ShawarmaUI::Context& ctx, const std::vector<MdSpan>& spans,
-                                    ShawarmaUI::Color baseColor, bool forceBold = false) {
+    static void RenderFormattedLine(KTUI::Context& ctx, const std::vector<MdSpan>& spans,
+                                    KTUI::Color baseColor, bool forceBold = false) {
         if (spans.empty()) {
             ctx.Text("");
             return;
@@ -494,17 +494,17 @@ private:
 
         for (size_t i = 0; i < spans.size(); ++i) {
             const auto& sp = spans.at(i);
-            ShawarmaUI::Color col = baseColor;
+            KTUI::Color col = baseColor;
             bool isBold = forceBold || sp.bold;
 
             if (!sp.url.empty()) {
-                col = ShawarmaUI::Color(89, 173, 250);
+                col = KTUI::Color(89, 173, 250);
                 ctx.TextColored(col, sp.text, true);
                 std::string tip = "Abrir link: ";
                 tip.append(sp.url);
                 ctx.Tooltip(tip);
                 if (ctx.IsItemClicked(0)) {
-                    std::wstring wUrl = ShawarmaUI::Context::Utf8ToWide(sp.url);
+                    std::wstring wUrl = KTUI::Context::Utf8ToWide(sp.url);
                     ShellExecuteW(nullptr, L"open", wUrl.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
                 }
             } else {
@@ -520,12 +520,12 @@ private:
         }
     }
 
-    static void RenderRow(ShawarmaUI::Context& ctx, const MdVisualRow& row, bool isMatch, bool isCurrentMatch) {
+    static void RenderRow(KTUI::Context& ctx, const MdVisualRow& row, bool isMatch, bool isCurrentMatch) {
         int baseX = ctx.GetCursorX();
         int baseY = ctx.GetCursorY();
 
         if (isMatch) {
-            ShawarmaUI::Color badgeCol = isCurrentMatch ? ctx.style.warning : ctx.style.sliderGrab;
+            KTUI::Color badgeCol = isCurrentMatch ? ctx.style.warning : ctx.style.sliderGrab;
             ctx.SetCursorPos(baseX - static_cast<int>(6 * ctx.dpiScale), baseY);
             ctx.TextColored(badgeCol, isCurrentMatch ? "▶" : "•", true);
             ctx.SetCursorPos(baseX + static_cast<int>(8 * ctx.dpiScale), baseY);
@@ -575,7 +575,7 @@ private:
                 if (cols > 0) {
                     ctx.Columns(cols);
                     for (int c = 0; c < cols; ++c) {
-                        ShawarmaUI::Color cellCol = row.isTableHeader ? ctx.style.sliderGrab : ctx.style.text;
+                        KTUI::Color cellCol = row.isTableHeader ? ctx.style.sliderGrab : ctx.style.text;
                         RenderFormattedLine(ctx, row.tableCells.at(static_cast<size_t>(c)), cellCol, row.isTableHeader);
                         if (c + 1 < cols) ctx.NextColumn();
                     }
