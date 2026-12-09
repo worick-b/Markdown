@@ -2,7 +2,7 @@
 
 | Worick B. — Markdown Reader |
 | :--- |
-| A standalone, single-executable Markdown and plain-text reader engineered for instant startup, smooth rendering of massive files, and a responsive adaptive interface — with zero external runtime dependencies. |
+| A sexy, single-executable Markdown and plain-text reader engineered for instant startup, smooth rendering of massive files, and a responsive adaptive interface — with zero external runtime dependencies. |
 
 ## ✨ Key Features
 
