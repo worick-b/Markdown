@@ -12,10 +12,10 @@ jobs:
 
     steps:
       - name: Checkout Markdown Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Checkout KiraThorneUI Library
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           repository: worick-b/KiraThorneUI
           path: deps/KiraThorneUI
@@ -23,11 +23,11 @@ jobs:
       - name: Setup MSYS2 (MinGW-w64)
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-binutils
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-binutils
 
       - name: Compile Resource (windres)
         shell: msys2 {0}
@@ -47,7 +47,7 @@ jobs:
             -ladvapi32 -lshell32 -mwindows -static
 
       - name: Publish to Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: latest
           name: Latest Build
