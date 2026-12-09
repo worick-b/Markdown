@@ -1,4 +1,4 @@
-name: Build & Auto-Publish Markdown Reader
+name: Build Markdown
 
 on:
   workflow_dispatch:
@@ -11,14 +11,14 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - name: Checkout Markdown Reader Repository
+      - name: Checkout Markdown Repository
         uses: actions/checkout@v4
 
-      - name: Checkout ShawarmaUI Library
+      - name: Checkout KiraThorneUI Library
         uses: actions/checkout@v4
         with:
-          repository: worick-b/ShawarmaUI
-          path: deps/ShawarmaUI
+          repository: worick-b/KiraThorneUI
+          path: deps/KiraThorneUI
 
       - name: Setup MSYS2 (MinGW-w64)
         uses: msys2/setup-msys2@v2
@@ -34,15 +34,15 @@ jobs:
         run: |
           windres resource.rc -O coff -o resource.o
 
-      - name: Compile Markdown Reader Executable (g++)
+      - name: Compile Markdown Executable (g++)
         shell: msys2 {0}
         run: |
           g++ -Os -pipe -msse4.2 -fno-math-errno -fno-trapping-math -fno-rtti \
             -ffunction-sections -fdata-sections -Wall -Wextra \
             -Wno-unused-function -Wno-attributes -Wno-cast-function-type \
             -Wno-ignored-qualifiers -s -std=c++17 \
-            -Ideps/ShawarmaUI/include \
-            main.cpp resource.o -o "Worick-B.MarkdownReader.exe" \
+            -Ideps/KiraThorneUI/include \
+            main.cpp resource.o -o "Worick-B.Markdown.exe" \
             -Wl,--gc-sections -lgdi32 -lmsimg32 -ldwmapi -lcomdlg32 \
             -ladvapi32 -lshell32 -mwindows -static
 
@@ -51,5 +51,5 @@ jobs:
         with:
           tag_name: latest
           name: Latest Build
-          files: Worick-B.MarkdownReader.exe
+          files: Worick-B.Markdown.exe
           make_latest: true
