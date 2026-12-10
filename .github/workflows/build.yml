@@ -4,10 +4,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build-and-release:
+  build-markdown:
     runs-on: windows-latest
 
     steps:
@@ -20,11 +24,11 @@ jobs:
           repository: worick-b/KiraThorneUI
           path: deps/KiraThorneUI
 
-      - name: Setup MSYS2 (MinGW-w64)
+      - name: Setup MSYS2 (UCRT64)
         uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
-          update: true
+          update: false
           install: >-
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-binutils
@@ -46,10 +50,40 @@ jobs:
             -Wl,--gc-sections -lgdi32 -lmsimg32 -ldwmapi -lcomdlg32 \
             -ladvapi32 -lshell32 -mwindows -static
 
+      - name: Upload do artefato
+        uses: actions/upload-artifact@v6
+        with:
+          name: markdown-win64
+          path: Worick-B.Markdown.exe
+          retention-days: 7
+
+  publish-release:
+    needs: build-markdown
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Baixar artefato
+        uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
+
+      - name: Gerar checksum SHA256
+        run: sha256sum Worick-B.Markdown.exe > sha256sums.txt
+
+      - name: Gerar comprovante de origem (Attestation)
+        uses: actions/attest@v4
+        with:
+          subject-path: 'Worick-B.Markdown.exe'
+
       - name: Publish to Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: latest
           name: Latest Build
-          files: Worick-B.Markdown.exe
           make_latest: true
+          files: |
+            Worick-B.Markdown.exe
+            sha256sums.txt
