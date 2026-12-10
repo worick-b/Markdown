@@ -13,12 +13,12 @@ BEGIN
     BEGIN
         BLOCK "041604b0"
         BEGIN
-            VALUE "FileDescription",  "Worick B. Markdown Reader\0"
+            VALUE "FileDescription",  "Worick B. Markdown\0"
             VALUE "FileVersion",      "1.0.0.0\0"
-            VALUE "InternalName",     "Worick B. Markdown Reader\0"
+            VALUE "InternalName",     "Worick B. Markdown\0"
             VALUE "LegalCopyright",   "Copyright (C) 2026\0"
-            VALUE "OriginalFilename", "Worick B. Markdown Reader.exe\0"
-            VALUE "ProductName",      "Worick B. Markdown Reader\0"
+            VALUE "OriginalFilename", "Worick B. Markdown.exe\0"
+            VALUE "ProductName",      "Worick B. Markdown\0"
             VALUE "ProductVersion",   "1.0.0.0\0"
         END
     END
