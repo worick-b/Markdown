@@ -2,27 +2,26 @@
 
 | Worick B. — Markdown Reader |
 | :--- |
-| A sexy, single-executable Markdown and plain-text reader engineered for instant startup, smooth rendering of massive files, and a responsive adaptive interface — with zero external runtime dependencies. |
+| Sexy, single-executable Markdown and plain-text reader with zero dependencies, built for instant startup and smooth scrolling on massive files. |
 
-## ✨ Key Features
+## ✨ Features
 
-| Feature | Details |
+| Feature | What it does |
 | :--- | :--- |
-| **Viewport Virtualization** | Can read multi-thousand-line `.md` files to scroll effortlessly with minimal CPU/RAM usage. |
-| **Instant Document Search** | Real-time case-insensitive search bar (`Ctrl+F`) with match counter (`1/12`), visual row indicators, and smooth auto-scroll navigation (`Enter` / `Shift+Enter`). |
-| **Rich Markdown Formatting** | • Headings (`#`, `##`, `###`) with automatic dividing underscores<br>• Inline **bold** (`**text**`), `inline code` (`` `code` ``), and clickable external links (`[title](url)`)<br>• Multi-column **Markdown Tables** (`| col | col |`) with header detection<br>• Blockquotes (`> quote`), fenced code blocks (` ``` `), horizontal rules (`---`), bullet lists (`-`, `*`), and numbered lists (`1.`, `2.`) |
-| **Responsive Toolbar** | Automatically switches between a single-line desktop toolbar and a symmetric multi-row layout (`ButtonRow`) when resized to narrow windows. |
-| **Hybrid Rendering** | Dynamically loads **Direct2D + DirectWrite** at automatic fallback to **Win32 GDI** (compatible with WinPE / Safe Mode) and built-in themes. |
-| **Drag & Drop + Explorer Integration** | Drag any `.md`, `.markdown`, or `.txt` file onto the window, or associate `.md` files directly via Windows *"Open with..."*. |
-| **It's** | `A personal project, don't expect a dev master blaster (12" Version)`. |
+| **Virtualization** | Smoothly renders multi-thousand-line `.md` files with minimal CPU and RAM usage. |
+| **Instant Search** | Real-time search (`Ctrl+F`) with match counter (`1/12`), row highlights, and auto-scroll (`Enter`). |
+| **Rich Markdown** | Renders headings, **bold**, `inline code`, clickable links, tables, blockquotes, code blocks, rules, and lists. |
+| **Responsive UI** | Switches automatically between single-line and multi-row toolbars when resized. |
+| **Hybrid Engine** | Uses **Direct2D + DirectWrite** with automatic **Win32 GDI** fallback (works on WinPE / Safe Mode) and built-in themes. |
+| **File Integration** | Drag-and-drop `.md` / `.markdown` / `.txt` files or launch via Windows *"Open with..."*. |
+| **Disclaimer** | `A personal project, don't expect a dev master blaster (12" Version)`. |
 
-## ⌨️ Controls & Shortcuts
+## ⌨️ Controls
 
-| Shortcut/Action | Description |
+| Input | Action |
 | :--- | :--- |
-| **`Ctrl + F`** | Open or close the search bar |
-| **`Enter`** | Jump to next search match |
-| **`Shift + Enter`** | Jump to previous search match |
+| **`Ctrl + F`** | Toggle search bar |
+| **`Enter` / `Shift + Enter`** | Next / Previous search match |
 | **`Esc`** | Close search bar |
-| **Click on `[Link](url)`** | Open URL in default web browser |
-| **Drag & Drop** | Load `.md` / `.markdown` / `.txt` file immediately |
+| **Click `[Link](url)`** | Open URL in default browser |
+| **Drag & Drop** | Load `.md`, `.markdown`, or `.txt` file |
