@@ -23,24 +23,12 @@ jobs:
         with:
           repository: worick-b/KiraThorneUI
           path: deps/KiraThorneUI
-
-      - name: Setup MSYS2 (UCRT64)
-        uses: msys2/setup-msys2@v2
-        with:
-          msystem: UCRT64
-          update: false
-          install: >-
-            mingw-w64-ucrt-x86_64-gcc
-            mingw-w64-ucrt-x86_64-binutils
-
-      - name: Compile Resource (windres)
-        shell: msys2 {0}
-        run: |
-          windres resource.rc -O coff -o resource.o
+          sparse-checkout: include
 
       - name: Compile Markdown Executable (g++)
-        shell: msys2 {0}
+        shell: bash
         run: |
+          windres resource.rc -O coff -o resource.o
           g++ -Os -pipe -msse4.2 -fno-math-errno -fno-trapping-math -fno-rtti \
             -ffunction-sections -fdata-sections -Wall -Wextra \
             -Wno-unused-function -Wno-attributes -Wno-cast-function-type \
