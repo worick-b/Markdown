@@ -86,7 +86,7 @@ public:
 
     [[nodiscard]] bool LoadFromFile(std::string_view pathUtf8) {
         const std::wstring pathW = KTUI::Context::Utf8ToWide(pathUtf8);
-        std::ifstream file(pathW, std::ios::binary | std::ios::ate);
+        std::ifstream file(pathW.c_str(), std::ios::binary | std::ios::ate);
         if (!file.is_open()) return false;
 
         const std::streamsize size = file.tellg();
@@ -520,7 +520,7 @@ private:
         const int spacingPx = static_cast<int>(std::round(ctx.style.itemSpacingX * ctx.dpiScale));
 
         for (size_t i = 0; i < spans.size(); ++i) {
-            const auto& sp = spans.at(i);
+            const auto& sp = *std::next(spans.begin(), static_cast<ptrdiff_t>(i));
             KTUI::Color col = baseColor;
             const bool isBold = forceBold || sp.bold;
 
