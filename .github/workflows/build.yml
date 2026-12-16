@@ -30,7 +30,7 @@ jobs:
       - name: Build Hybrid Direct2D & GDI (g++)
         shell: cmd
         run: |
-          windres -Ideps/KiraThorneUI/include resource.rc -O coff -o resource.res && g++ -Os -pipe -msse4.2 -fno-exceptions -fno-math-errno -fno-trapping-math -fno-rtti -ffunction-sections -fdata-sections -Wall -Wextra -Wno-unused-function -Wno-attributes -Wno-cast-function-type -Wno-ignored-qualifiers -s -std=c++20 -Ideps/KiraThorneUI/include main.cpp resource.res -o "Worick-B.Markdown.exe" -static-libgcc -static-libstdc++ -Wl,--gc-sections -Wl,-Bstatic -lstdc++ -lpthread -Wl,-Bdynamic -mwindows -luser32 -lgdi32 -lmsimg32 -ldwmapi -lcomdlg32 -ladvapi32 -lshell32
+          windres -Ideps/KiraThorneUI/include resource.rc -O coff -o resource.res && g++ -Os -pipe -msse4.2 -fno-exceptions -fno-math-errno -fno-trapping-math -fno-rtti -ffunction-sections -fdata-sections -Wall -Wextra -s -std=c++20 -Ideps/KiraThorneUI/include main.cpp resource.res -o "Worick-B.Markdown.exe" -static -Wl,--gc-sections -mwindows -lmsimg32 -ldwmapi -lcomdlg32 -ladvapi32 -lshell32
 
       - name: Gerar checksum SHA256
         shell: bash
