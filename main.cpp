@@ -2,19 +2,13 @@
 // Worick B. — main.cpp
 // Leitor Markdown Turbo com KiraThorneUI (C++20)
 // ============================================================================
-#define KTUI_BACKEND_WINDOWS
 #include "headers/ktui.hpp"
 #include "MarkdownEngine.hpp"
 
 #include <commdlg.h>
-#include <shellapi.h>
 
-#include <algorithm>
 #include <array>
 #include <cmath>
-#include <span>
-#include <string>
-#include <string_view>
 
 namespace {
 
