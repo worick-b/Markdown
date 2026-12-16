@@ -2,6 +2,7 @@
 // Worick B. — main.cpp
 // Leitor Markdown Turbo com KiraThorneUI (C++20)
 // ============================================================================
+#define KTUI_BACKEND_WINDOWS
 #include "headers/ktui.hpp"
 #include "MarkdownEngine.hpp"
 
@@ -128,7 +129,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int) {
             if (ctx.ToggleButton("Menu", showMenu, 88, 30)) {
                 showMenu = !showMenu;
             }
-            ctx.Tooltip("Abrir menu lateral");
         } else {
             const std::array<std::string, 3> rowLabels = {
                 "Abrir",
