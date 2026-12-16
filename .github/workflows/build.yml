@@ -40,7 +40,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: latest
-          name: Latest Build
+          name: Latest
           make_latest: true
           files: |
             Worick-B.Markdown.exe
